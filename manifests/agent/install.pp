@@ -17,6 +17,8 @@ class check_mk::agent::install{
     cwd     => '/tmp/',
     command => "${check_mk::params::installer} -i ${check_mk::agent::repo_resource_agent}",
     require => Wget::Fetch[$check_mk::agent::repo_resource_agent],
-    unless  => '/usr/bin/test -d /etc/xinetd.d/check_mk'
+    # /etc/xinetd.d/check_mk es un fichero: con test -d reinstalaba siempre.
+    unless  => '/usr/bin/test -e /etc/xinetd.d/check_mk',
+    notify  => Class['check_mk::agent::service'],
   }
 }
